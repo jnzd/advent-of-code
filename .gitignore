@@ -1,1 +1,23 @@
 *.code-workspace
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Haskell (GHC)
+*.hi
+*.o
+
+# compiled 2021 binaries
+/aoc-2021/**/p2
+
+# OCaml
+_build/
+*.cmi
+*.cmo
+*.cmx
+*.cmt
+*.cmti
+*.exe
+a.out
