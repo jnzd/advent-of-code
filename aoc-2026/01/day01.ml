@@ -1,32 +1,25 @@
 module IntMap = Map.Make (Int)
 
-let rec take n lst =
-  match (n, lst) with
-  | (0, _) -> []
-  | (_, []) -> []
-  | (n, x :: xs) -> x :: take (n - 1) xs
+let take3 lst = match lst with
+                | x1 :: x2 :: x3 :: _ -> [x1; x2; x3]
+                | _ -> []
 
-let f (filename: string) : int =
-  let m = IntMap.empty in
-  let ic = open_in filename in
-  let rec aux acc =
-    match input_line ic with
-    | line -> let count = let i = int_of_string line in
-                          match IntMap.find_opt i acc with
-                          | Some v -> v + 1
-                          | None -> 1
-              in aux (IntMap.add (int_of_string line) count acc)
-    | exception End_of_file -> close_in ic; acc
+let ans : int =
+  let f1 acc id =
+    let count = match IntMap.find_opt id acc with
+      | Some v -> v + 1
+      | None -> 1
+    in IntMap.add id count acc
   in
-  let m = aux m in
-  let sorted =
-    IntMap.bindings m
-    |> List.sort (fun (_, v1) (_, v2) -> compare v2 v1)
-  in
-  List.fold_left (fun acc (k, v) -> acc * k) 1 (take 3 sorted)
+  let f2 (_, v1) (_, v2) = compare v2 v1 in
+  let f3 acc (k, _) = acc * k in
+  In_channel.with_open_text Sys.argv.(1) In_channel.input_all
+  |> String.split_on_char '\n'
+  |> List.map int_of_string
+  |> List.fold_left f1 (IntMap.empty)
+  |> IntMap.bindings
+  |> List.sort f2
+  |> take3
+  |> List.fold_left f3 1
 
-let () =
-  let filename = Sys.argv.(1) in
-  print_int(f filename)
-
-
+let () = print_int(ans)
