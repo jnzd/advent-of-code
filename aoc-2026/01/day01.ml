@@ -24,7 +24,5 @@ let ans part : int =
 let () =
   let part1 (_, v1) (_, v2) = compare v2 v1 in
   let part2 (_, v1) (_, v2) = compare v1 v2 in
-  print_int(ans part1);
-  print_newline ();
-  print_int(ans part2);
+  Printf.printf "Part 1: %d\nPart 2: %d\n" (ans part1) (ans part2)
 
